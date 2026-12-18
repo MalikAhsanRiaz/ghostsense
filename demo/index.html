@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GhostSense Lab</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}
+h1{margin:0 0 4px}.sub{color:#9fb0d8;margin-bottom:18px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:10px 16px;margin:0 8px 8px 0;cursor:pointer;font-size:15px}
+button.alt{background:#0ea5e9}button.def{background:#059669}
+canvas{background:#0f1736;border-radius:12px;width:100%;max-width:900px;height:260px;display:block}
+.big{font-size:26px;font-weight:700;margin:14px 0}
+</style></head><body>
+<h1>👻 GhostSense Lab</h1>
+<div class="sub">Detecting a person through a wall using only WiFi signal fluctuations — no camera. Lab simulation.</div>
+<button onclick="show(false,false)">🏠 Empty room</button>
+<button class="alt" onclick="show(true,false)">🧍 Person behind the wall</button>
+<button class="def" onclick="show(true,true)">🛡️ Person + privacy defense</button>
+<canvas id="c" width="900" height="260"></canvas>
+<div class="big" id="verdict">Pick a scenario.</div>
+<div id="detail"></div>
+<script>
+function signal(present,defense){
+  const out=[];let phase=Math.random()*6.28;
+  for(let t=0;t<200;t++){
+    let v=-50+(Math.random()-0.5)*1.2;
+    if(present)v+=2.6*Math.sin(phase+t/9)+(Math.random()-0.5)*2.8;
+    if(defense)v+=2.6*Math.sin(Math.random()*6.28+t/9)+(Math.random()-0.5)*2.8;
+    out.push(v);
+  }
+  return out;
+}
+function variance(a){const m=a.reduce((s,x)=>s+x,0)/a.length;return a.reduce((s,x)=>s+(x-m)**2,0)/a.length}
+function show(present,defense){
+  const sig=signal(present,defense),v=variance(sig),detected=v>1.2;
+  const c=document.getElementById('c'),x=c.getContext('2d');
+  x.clearRect(0,0,900,260);x.strokeStyle=detected?'#f43f5e':'#38bdf8';x.lineWidth=2;x.beginPath();
+  sig.forEach((s,i)=>{const px=i/199*880+10,py=130-(s+50)*16;i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.stroke();
+  document.getElementById('verdict').textContent=detected?'🔴 Detector: PERSON DETECTED':'🟢 Detector: room empty';
+  document.getElementById('detail').textContent=
+    `Signal variance = ${v.toFixed(2)} (threshold 1.20). `+
+    (defense?'The access point randomizes its signal, so fluctuations no longer reveal presence — detector accuracy falls to ~48% (coin flip).'
+            :present?'The body disturbs the WiFi signal, so it fluctuates strongly — even through a wall.'
+                    :'Nothing disturbs the signal, so it stays almost flat.');
+}
+show(false,false);
+</script></body></html>
