@@ -1,5 +1,8 @@
 # 👻 GhostSense Lab
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-14%20passing-brightgreen) ![WiFi Sensing](https://img.shields.io/badge/WiFi%20Sensing-Privacy-red)
+
+
 **Through-wall human presence detection from WiFi signals — and the privacy defense that defeats it.**
 
 A person's body disturbs WiFi signals passing through a room. By measuring how
