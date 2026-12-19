@@ -25,7 +25,7 @@ Example signal variance: empty room **0.11** vs person present **4.34**
 ## Run it
 
 ```bash
-git clone https://github.com/Malik-Ahsan-Riaz/ghostsense.git
+git clone https://github.com/MalikAhsanRiaz/ghostsense.git
 cd ghostsense
 python3 ghostsense.py
 ```
@@ -89,7 +89,7 @@ beyond Python itself.
 ### Windows
 1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
 2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/Malik-Ahsan-Riaz/ghostsense.git`)
+   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/ghostsense.git`)
 3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
 4. Run:
    ```powershell
@@ -99,13 +99,13 @@ beyond Python itself.
 
 ### Kali / Linux
 ```bash
-git clone https://github.com/Malik-Ahsan-Riaz/ghostsense.git
+git clone https://github.com/MalikAhsanRiaz/ghostsense.git
 cd ghostsense
 python3 ghostsense.py
 ```
 
 ## License
 
-MIT — built by [Malik Ahsan Riaz](https://github.com/Malik-Ahsan-Riaz).
-See also [EvoRed](https://github.com/Malik-Ahsan-Riaz/evored) and
-[PromptWorm](https://github.com/Malik-Ahsan-Riaz/promptworm).
+MIT — built by [Malik Ahsan Riaz](https://github.com/MalikAhsanRiaz).
+See also [EvoRed](https://github.com/MalikAhsanRiaz/evored) and
+[PromptWorm](https://github.com/MalikAhsanRiaz/promptworm).
