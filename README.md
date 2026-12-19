@@ -44,6 +44,28 @@ python3 -m unittest discover tests
   artificial fluctuations whether or not anyone is present. Fluctuations no
   longer leak presence, so the detector collapses to chance.
 
+## Real mode: your own WiFi signal 🆕
+
+`real_wifi.py` samples **your real WiFi signal strength** and measures how
+much it fluctuates — the same variance principle as the simulation, but with
+your actual radio. Windows is read via `netsh wlan show interfaces`, Kali /
+Linux via `iw dev <iface> link` (falling back to `/proc/net/wireless`).
+
+```bash
+python3 real_wifi.py --samples 60 --interval 0.5
+```
+
+**Calibrate first:** run once in an empty room, then again while someone
+walks between you and the router, and compare the variances. Tune with
+`--threshold` for your room.
+
+**Honest limits:** RSSI from netsh/iw is coarse (quantized to a few dB or
+percent steps) compared with true channel state information (CSI), so
+expect noisy, environment-dependent results. This is a calibration
+experiment, not proof of presence. Research-grade sensing needs CSI
+hardware such as an ESP32 — that's on the roadmap. Only measure your own
+network and devices.
+
 ## Roadmap
 
 - [ ] Real CSI capture with commodity WiFi hardware (e.g. ESP32 / Nexmon)
