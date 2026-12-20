@@ -157,6 +157,11 @@ def main(argv=None) -> int:
     parser.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD,
                         help="variance threshold for 'person present'")
     args = parser.parse_args(argv)
+    if args.samples < 2:
+        parser.error("--samples kam az kam 2 hona chahiye, warna variance "
+                     "ka koi matlab nahi")
+    if args.interval < 0:
+        parser.error("--interval negative nahi ho sakta")
 
     print("GhostSense real mode: sampling your WiFi signal...")
     print("Calibration tip: first run in an empty room, then run again "

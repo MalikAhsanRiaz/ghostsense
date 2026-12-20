@@ -1,16 +1,17 @@
 # 👻 GhostSense Lab
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-14%20passing-brightgreen) ![WiFi Sensing](https://img.shields.io/badge/WiFi%20Sensing-Privacy-red)
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-15%20passing-brightgreen) ![WiFi Sensing](https://img.shields.io/badge/WiFi%20Sensing-Privacy-red)
 
 
-**Through-wall human presence detection from WiFi signals — and the privacy defense that defeats it.**
+**Simulation: WiFi signal se deewar ke paar banda honay ka andaza — aur wo privacy defense jo isay rok deta hai.**
 
 A person's body disturbs WiFi signals passing through a room. By measuring how
 much the signal fluctuates (channel-state-information style sensing), an
 attacker outside the wall can tell whether someone is inside — no camera, no
-microphone, nothing installed in the room. GhostSense Lab simulates this
-privacy risk and its defense so students and researchers can study both sides
-safely.
+microphone, nothing installed in the room. GhostSense Lab **simulates** this
+privacy risk and its defense so anyone can study both sides safely.
+Simulation ke numbers neeche fixed seed ke saath hain, is liye har run mein
+same atay hain; asal WiFi par numbers mukhtalif hongay (real mode neeche hai).
 
 ## Screenshots
 
@@ -72,8 +73,9 @@ walks between you and the router, and compare the variances. Tune with
 percent steps) compared with true channel state information (CSI), so
 expect noisy, environment-dependent results. This is a calibration
 experiment, not proof of presence. Research-grade sensing needs CSI
-hardware such as an ESP32 — that's on the roadmap. Only measure your own
-network and devices.
+hardware such as an ESP32 — that's on the roadmap. Windows par parser
+English `Signal :` label dhoondta hai, doosri language walay Windows par
+shayad na chale. Only measure your own network and devices.
 
 ## Roadmap
 
