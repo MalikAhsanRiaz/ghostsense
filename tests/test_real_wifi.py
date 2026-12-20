@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import unittest
@@ -81,6 +83,13 @@ class TestSamplingAndVerdict(unittest.TestCase):
         variance, present = verdict(readings)
         self.assertGreater(variance, 1.0)
         self.assertTrue(present)
+
+
+    def test_main_rejects_too_few_samples(self):
+        from real_wifi import main
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                main(["--samples", "1"])
 
 
 if __name__ == "__main__":
