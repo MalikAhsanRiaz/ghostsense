@@ -12,6 +12,12 @@ microphone, nothing installed in the room. GhostSense Lab simulates this
 privacy risk and its defense so students and researchers can study both sides
 safely.
 
+## Screenshots
+
+![GhostSense running in terminal](docs/terminal.png)
+
+Khali kamray mein signal variance 0.11 thi, banda mojood honay par 4.34. Defense on karne se detector 100% se gir kar 48% par aa gaya, matlab andazay ke barabar.
+
 ## Results (simulation)
 
 | Scenario | Detector accuracy |
@@ -83,25 +89,45 @@ without consent is a serious privacy violation — study it to defend against it
 
 ## Installation
 
-**Requirements:** Python 3.9+ only. No dependencies, nothing to install
-beyond Python itself.
+Sirf Python 3.9 ya us se naya chahiye, koi extra library nahi lagti.
 
 ### Windows
-1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
-2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/ghostsense.git`)
-3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
-4. Run:
-   ```powershell
+
+1. [python.org](https://www.python.org/downloads/) se Python install karo
+   aur setup mein **"Add Python to PATH"** par tick lagao.
+2. Is page par green **Code** button, phir **Download ZIP**. ZIP extract kar lo.
+3. Extract kiye hue folder mein jao, address bar par click karke `cmd`
+   likho aur Enter dabao.
+4. Check karo: `python --version`
+5. Chalao:
+
+   ```bat
    python ghostsense.py
    ```
-   Or double-click `demo/index.html` for the visual demo.
+
+   Visual demo ke liye `demo/index.html` browser mein khol lo.
 
 ### Kali / Linux
+
 ```bash
 git clone https://github.com/MalikAhsanRiaz/ghostsense.git
 cd ghostsense
+python3 --version
 python3 ghostsense.py
+```
+
+### Usage examples
+
+```bash
+# simulation chalao
+python3 ghostsense.py
+
+# tests
+python3 -m unittest discover tests
+
+# apni asal WiFi signal par test (pehle khali kamray mein, phir chalte hue)
+python3 real_wifi.py --samples 60 --interval 0.5
+python3 real_wifi.py --samples 60 --threshold 2.0
 ```
 
 ## License
